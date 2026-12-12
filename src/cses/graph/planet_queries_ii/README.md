@@ -1,0 +1,8 @@
+# Planet Queries II
+
+- **Link:** https://cses.fi/problemset/task/1160/
+- **Tópicos:** Graphs, Functional Graph, Binary Lifting, Cycle Detection
+- **Ideia central:** Dado um grafo funcional direcionado com $n$ vértices e $q$ consultas $(a, b)$, determinar a menor distância (número de passos) para ir de $a$ até $b$, ou `-1` se $b$ não for alcançável a partir de $a$.
+- **Insight:** Em um grafo funcional, cada componente conexa é uma árvore invertida apontando para um único ciclo. Usando uma travessia com 3 estados (`0` = não visitado, `1` = processando, `2` = finalizado), identificamos e indexamos cada ciclo (`cycle_idx`, `cycle_size`) e guardamos para cada nó sua distância até o ciclo, o ponto de entrada no ciclo (`-1` se já estiver no ciclo) e o índice do ciclo. Combinando isso com *binary lifting* (`up[31][MAX]`), respondemos cada consulta $(a, b)$ em $O(\log n)$ analisando os 4 casos: (1) ciclos diferentes $\to -1$; (2) ambos no ciclo $\to$ distância modular no ciclo; (3) $a$ no ciclo e $b$ fora $\to -1$; (4) $a$ fora e $b$ no ciclo $\to$ distância até o ciclo + distância modular; (5) ambos fora do ciclo $\to$ pular `ad - bd` passos de $a$ e verificar se chega em $b$.
+- **Complexidade:** Tempo $O((n + q) \log n)$, Espaço $O(n \log n)$
+- **Pontos de atenção:** Tratar o caso `a == b` retornando `0` diretamente e garantir `ad - bd > 0` antes de chamar `jump(a, b, ad - bd)` quando ambos os nós estão fora do ciclo.
