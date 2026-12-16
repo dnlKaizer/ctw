@@ -1,0 +1,8 @@
+# 2294D - Drama
+
+- **Link:** https://codeforces.com/contest/2294/problem/D
+- **Tópicos:** Bitmasks, DP, Greedy
+- **Ideia central:** Dado um array $a$ de $n$ inteiros ($0 \le a_i < 2^7$), reordenar $a$ para maximizar o número de índices $i$ ($1 \le i < n$) tais que $(a_1 \mid \dots \mid a_i) - (a_{i+1} \mid \dots \mid a_n) > 0$.
+- **Insight:** Como o OR de prefixo é não decrescente e o OR de sufixo é não crescente, se a condição vale para $i$, vale para todo índice maior que $i$. Logo, queremos minimizar o tamanho de um prefixo $P$ tal que $\text{OR}(P) > \text{OR}(a \setminus P)$, sendo a resposta $n - |P|$. Para que $\text{OR}(P) > \text{OR}(a \setminus P)$, deve existir um bit mais significativo $d$ ($0 \le d \le 6$) em que $\text{OR}(P)$ tenha o bit $d$ ligado e $\text{OR}(a \setminus P)$ tenha o bit $d$ desligado (exigindo que todos os `cnt[d]` elementos com o bit $d$ ligado estejam em $P$), e para todo bit $c > d$ presente no array que ainda não esteja ligado em `or_bit[d]`, precisamos incluí-lo em $P$ também. Como os valores são menores que $2^7 = 128$, testamos cada bit $d$ e usamos uma DP com bitmask (`dp_bit_mask(mask)`) para achar o menor número de elementos extras necessários para cobrir os bits faltantes acima de $d$.
+- **Complexidade:** Tempo $O(n + 2^{14})$ por caso de teste, Espaço $O(n + 2^7)$
+- **Pontos de atenção:** Ignorar bits $d$ com `cnt[d] == 0` ou `cnt[d] == n` (pois não é possível deixar o bit $d$ desligado no sufixo se todos os elementos o possuem). Caso nenhum bit satisfaça, `ans = n` e a resposta é `0`.
